@@ -1,16 +1,32 @@
 import java.util.ArrayList;
-
 public class Store {
-    private ArrayList<CISItem> cisItems = new ArrayList<>();
 
-    public void addBook(Book book) { cisItems.add(book); }
-    public void addPhone(Phone phone) { cisItems.add(phone); }
-    public void addMagazine(Magazine magazine) { cisItems.add(magazine); }
-    public void addArduino(Arduino arduino) { cisItems.add(arduino); }
+    // TODO 4: Create an ArrayList of CISItem called cisItems
+    private ArrayList<CISItem> cisItems;
 
-    public void addItem(CISItem item) { cisItems.add(item); }
+    public Store() {
+        cisItems = new ArrayList<>();
+    }
 
-    // Update all phones' location
+    // TODO 5: Create a method addBook
+    public void addBook(Book book) {
+        cisItems.add(book);
+    }
+
+    // TODO 7: Create a method addPhone
+    public void addPhone(Phone phone) {
+        cisItems.add(phone);
+    }
+
+    public void addMagazine(Magazine magazine) {
+        cisItems.add(magazine);
+    }
+
+    public void addArduino(Arduino arduino) {
+        cisItems.add(arduino);
+    }
+
+    // TODO 9: updatePhonesLocation()
     public void updatePhonesLocation(String location) {
         for (CISItem item : cisItems) {
             if (item instanceof Phone) {
@@ -19,7 +35,7 @@ public class Store {
         }
     }
 
-    // Return all phones
+    // TODO 10: getAllPhones()
     public ArrayList<Phone> getAllPhones() {
         ArrayList<Phone> phones = new ArrayList<>();
         for (CISItem item : cisItems) {
@@ -30,31 +46,39 @@ public class Store {
         return phones;
     }
 
-    // Return all of a specific type (book, phone, magazine, etc.)
+    // TODO 12: getItems(String itemType)
     public ArrayList<CISItem> getItems(String itemType) {
         ArrayList<CISItem> result = new ArrayList<>();
         for (CISItem item : cisItems) {
-            if (itemType.equalsIgnoreCase("book") && item instanceof Book) result.add(item);
-            else if (itemType.equalsIgnoreCase("phone") && item instanceof Phone) result.add(item);
-            else if (itemType.equalsIgnoreCase("magazine") && item instanceof Magazine) result.add(item);
-            else if (itemType.equalsIgnoreCase("arduino") && item instanceof Arduino) result.add(item);
+            if (item.getClass().getSimpleName().equalsIgnoreCase(itemType)) {
+                result.add(item);
+            }
         }
         return result;
     }
 
-    // Generic updater
+    // TODO 14: updateItems(String itemType, String property, String value)
     public void updateItems(String itemType, String property, String value) {
-        for (CISItem item : getItems(itemType)) {
-            if (property.equalsIgnoreCase("location")) {
-                item.setLocation(value);
+        for (CISItem item : cisItems) {
+            if (item.getClass().getSimpleName().equalsIgnoreCase(itemType)) {
+
+                if (property.equalsIgnoreCase("location")) {
+                    item.setLocation(value);
+                } else if (property.equalsIgnoreCase("name")) {
+                    item.setName(value);
+                } else if (property.equalsIgnoreCase("description")) {
+                    item.setDescription(value);
+                }
             }
         }
     }
 
-    // Display all
+    // TODO 16: showAllInfo()
     public void showAllInfo() {
+        System.out.println("--- Store Inventory ---");
         for (CISItem item : cisItems) {
             System.out.println(item.toString());
         }
+        System.out.println("-----------------------");
     }
 }

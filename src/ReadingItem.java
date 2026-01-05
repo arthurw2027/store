@@ -1,18 +1,12 @@
 public class ReadingItem extends CISItem {
     private int wordCount;
     private String datePublished;
+    private String author;
 
-    public ReadingItem(String name, String location, int wordCount, String datePublished) {
-        super(name, location);
+    public ReadingItem(String name, String location, int price, String description, int wordCount, String datePublished, String author) {
+        super(name, location, price, description);
         this.wordCount = wordCount;
         this.datePublished = datePublished;
-    }
-
-    public int getWordCount() { return wordCount; }
-    public String getDatePublished() { return datePublished; }
-
-
-    public String toString() {
-        return super.toString() + " | Words: " + wordCount + " | Published: " + datePublished;
+        this.author = author;
     }
 }
